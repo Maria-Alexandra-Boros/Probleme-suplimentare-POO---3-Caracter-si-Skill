@@ -8,5 +8,32 @@ using namespace std;
 
 int main()
 {
+    //Verificare Persoana 
+    Persoana p1("Ana", 30);
+    // constructor de copiere
+    Persoana p2(p1);    
+    // operator=    
+    Persoana p3;
+    p3 = p1;                            
+    cout << p1.getName() << " " << p1.getAge() << "\n";
+    cout << p2.getName() << " " << p2.getAge() << "\n";
+    cout << p3.getName() << " " << p3.getAge() << "\n";
+
+    //Verificare Sportiv
+    Sportiv s1("Ion", 25, 1000, "RO");
+    Sportiv s2(s1);
+    Sportiv s3;
+    s3 = s1;
+    cout << s2.getName() << " " << s2.getAge() << " " << s2.getSalary() << " " << s2.getCod() << "\n";
+    cout << s3.getName() << " " << s3.getAge() << " " << s3.getSalary() << " " << s3.getCod() << "\n";
+
+    //Verificare Fotbalist
+    const char* e[] = {"Rapid", "Steaua"};
+    Fotbalist f1("Mihai", 22, 600000, "RO", 2, e);
+    Fotbalist f2(f1);
+    Fotbalist f3("Alex", 20, 100, "IT", 0, nullptr);
+    f3 = f1;
+
+    cout << f2.getName() << " " << f3.getSalary() <<" "<<f3.getCod()<< "\n";
     return 0;
 }

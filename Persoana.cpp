@@ -2,7 +2,7 @@
 #include <cstring>
 #include "Persoana.h"
 
-int verAge(int age)
+int Persoana::verAge(int age)
 {
     if(age<0)
         age=1;
