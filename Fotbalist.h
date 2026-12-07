@@ -24,6 +24,10 @@ class Fotbalist : public Sportiv
         //constructor fara parametri
     Fotbalist();
 
+    int getNrTeams() const;
+
+    const char* getTeam(int i) const;
+
     friend std::istream& operator>>(std::istream& is, Fotbalist& f);
     friend std::ostream& operator<<(std::ostream& os, const Fotbalist& f);
 };

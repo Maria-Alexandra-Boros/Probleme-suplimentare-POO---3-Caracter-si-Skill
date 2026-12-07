@@ -103,3 +103,13 @@ std::ostream& operator<<(std::ostream& os, const Fotbalist& f)
         os << f.teams[i] << " ";
     return os;
 }
+
+int Fotbalist::getNrTeams() const
+{
+    return nrteams;
+}
+
+const char* Fotbalist::getTeam(int i) const
+{
+    return (i>=0 && i<nrteams) ? teams[i] : nullptr;
+}

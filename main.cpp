@@ -65,6 +65,21 @@ int main()
     for(int i = 0; i < n; i++)
         cout << v[i] << "\n";
 
+    cout<<"\n Cerinta 5:\n";
+
+    for(int i=0;i<n;i++)
+    {
+        if(v[i].getAge()<25)
+        {
+            if(v[i].getSalary()>500000)
+                {   
+                    for(int j=0;j<v[i].getNrTeams();j++)
+                        if(strcmp(v[i].getTeam(j),"Rapid")==0)
+                            cout << "\nFotbalisti cu varsta <25, salariu >500000, care au jucat la Rapid:\n"<<v[i].getName()<<"\n";
+                }
+        }
+    }
+
     delete[] v;
 
     return 0;
