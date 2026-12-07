@@ -35,5 +35,37 @@ int main()
     f3 = f1;
 
     cout << f2.getName() << " " << f3.getSalary() <<" "<<f3.getCod()<< "\n";
+
+
+    ///Cerinta 4
+
+    int n;
+    cout << "Numar fotbalisti: ";
+    cin >> n;
+
+    Fotbalist* v = new Fotbalist[n];
+
+    for(int i = 0; i < n; i++)
+    {
+        cout << "Fotbalist " << i+1 << " (nume varsta salariu tara nrEchipe echipe...): ";
+        cin >> v[i];
+    }
+
+    // sortare crescatoare dupa salariu (bubble sort)
+    for(int i = 0; i < n-1; i++)
+        for(int j = 0; j < n-1-i; j++)
+            if(v[j].getSalary() > v[j+1].getSalary())
+            {
+                Fotbalist aux(v[j]);
+                v[j] = v[j+1];
+                v[j+1] = aux;
+            }
+
+    cout << "\nFotbalisti ordonati dupa salariu:\n";
+    for(int i = 0; i < n; i++)
+        cout << v[i] << "\n";
+
+    delete[] v;
+
     return 0;
 }

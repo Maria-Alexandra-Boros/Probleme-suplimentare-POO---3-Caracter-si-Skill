@@ -21,6 +21,9 @@ class Sportiv : public Persoana
 
     const char* getCod() const;
 
+    friend std::istream& operator>>(std::istream& is, Sportiv& s);
+    friend std::ostream& operator<<(std::ostream& os, const Sportiv& s);
+
 };
 
 #endif

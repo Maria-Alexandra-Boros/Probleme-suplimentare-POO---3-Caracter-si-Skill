@@ -21,6 +21,11 @@ class Fotbalist : public Sportiv
     //operator=
     Fotbalist& operator= (const Fotbalist& f);
 
+        //constructor fara parametri
+    Fotbalist();
+
+    friend std::istream& operator>>(std::istream& is, Fotbalist& f);
+    friend std::ostream& operator<<(std::ostream& os, const Fotbalist& f);
 };
 
 #endif

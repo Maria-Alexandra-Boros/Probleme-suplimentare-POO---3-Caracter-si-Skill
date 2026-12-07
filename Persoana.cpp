@@ -63,3 +63,21 @@ Persoana& Persoana:: operator=(const Persoana& p)
     return *this;
 }
 
+std::istream& operator>>(std::istream& is, Persoana& p)
+{
+    char buf[100];
+    int a;
+    is >> buf >> a;
+
+    delete[] p.name;
+    p.name = new char[strlen(buf)+1];
+    strcpy(p.name, buf);
+    p.age = Persoana::verAge(a);
+    return is;
+}
+
+std::ostream& operator<<(std::ostream& os, const Persoana& p)
+{
+    os << p.name << " " << p.age;
+    return os;
+}

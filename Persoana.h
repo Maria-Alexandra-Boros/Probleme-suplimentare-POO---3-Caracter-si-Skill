@@ -7,7 +7,7 @@ class Persoana
     char *name;
     int age;
 
-    int verAge(int age);
+    static int verAge(int age);
 
     public:
     //constructor

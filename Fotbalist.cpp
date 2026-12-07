@@ -2,6 +2,9 @@
 #include <cstring>
 #include "Fotbalist.h"
 
+Fotbalist::Fotbalist() : Sportiv(), nrteams(0), teams(nullptr)
+{}
+
 Fotbalist::Fotbalist(const char *name,int varsta,int salariu,const char *tara,int nrteams,const char* const* teams)
     : Sportiv(name,varsta,salariu,tara),nrteams(0),teams(nullptr)
 {
@@ -62,4 +65,41 @@ Fotbalist& Fotbalist::operator=(const Fotbalist& f)
         }
     }
     return *this;
+}
+
+std::istream& operator>>(std::istream& is, Fotbalist& f)
+{
+    int n;
+    char buf[100];
+
+    is >> static_cast<Sportiv&>(f);
+    is >> n;
+
+    // sterge echipele vechi
+    for(int i = 0; i < f.nrteams; i++)
+        delete[] f.teams[i];
+    delete[] f.teams;
+    f.teams = nullptr;
+    f.nrteams = 0;
+
+    if(n > 0)
+    {
+        f.teams = new char*[n];
+        for(int i = 0; i < n; i++)
+        {
+            is >> buf;
+            f.teams[i] = new char[strlen(buf)+1];
+            strcpy(f.teams[i], buf);
+        }
+        f.nrteams = n;
+    }
+    return is;
+}
+
+std::ostream& operator<<(std::ostream& os, const Fotbalist& f)
+{
+    os << static_cast<const Sportiv&>(f) << " echipe(" << f.nrteams << "): ";
+    for(int i = 0; i < f.nrteams; i++)
+        os << f.teams[i] << " ";
+    return os;
 }

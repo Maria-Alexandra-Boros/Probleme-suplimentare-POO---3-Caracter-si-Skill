@@ -31,3 +31,23 @@ const char* Sportiv::getCod() const
 {
     return cod;
 }
+
+std::istream& operator>>(std::istream& is, Sportiv& s)
+{
+    char buf[100];
+    int sal;
+
+    is >> static_cast<Persoana&>(s);     // citeste partea de baza
+    is >> sal >> buf;
+
+    s.salary = s.verSalary(sal);
+    strncpy(s.cod, buf, 2);
+    s.cod[2] = '\0';
+    return is;
+}
+
+std::ostream& operator<<(std::ostream& os, const Sportiv& s)
+{
+    os << static_cast<const Persoana&>(s) << " " << s.salary << " " << s.cod;
+    return os;
+}
