@@ -13,7 +13,7 @@ int verAge(int age)
 Persoana::Persoana():name(nullptr), age(1)
 {
     name = new char[strlen("unknown")+1];
-    strcpy(name,"necunoscut");
+    strcpy(name,"unknown");
 }
 
 //constructor cu parametri
@@ -22,7 +22,7 @@ Persoana::Persoana(const char* name, int age): name(nullptr), age(verAge(age))
     if(name==nullptr)
         name="unknown";
     
-    this->name=new char[strlen("unknown")+1];
+    this->name=new char[strlen(name)+1];
     strcpy(this->name,name);
 }
 

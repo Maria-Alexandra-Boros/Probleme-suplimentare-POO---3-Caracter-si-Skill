@@ -25,8 +25,8 @@ class Persoana
 
     Persoana& operator=(const Persoana& p);
 
-    friend std::istream& operator>>(std::istream is,Persoana& p);
-    friend std::ostream& operator<<(std::ostream os,const Persoana& p);
+    friend std::istream& operator>>(std::istream& is,Persoana& p);
+    friend std::ostream& operator<<(std::ostream& os,const Persoana& p);
 };
 
 #endif

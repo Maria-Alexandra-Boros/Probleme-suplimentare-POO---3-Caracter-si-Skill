@@ -12,7 +12,15 @@ class Fotbalist : public Sportiv
     char** teams;
 
     public:
-    Fotbalist(const char *nume,int varsta,int salariu,const char *tara,int nrEchipe,const char* const* echipe);
+    //consructor cu parametri
+    Fotbalist(const char *name,int varsta,int salariu,const char *tara,int nrEchipe,const char* const* echipe);
+    //copie profunda
+    Fotbalist(const Fotbalist& f);
+    //destructor
+    ~Fotbalist();
+    //operator=
+    Fotbalist& operator= (const Fotbalist& f);
+
 };
 
 #endif

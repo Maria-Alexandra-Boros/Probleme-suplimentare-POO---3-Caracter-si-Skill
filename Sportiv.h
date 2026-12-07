@@ -15,7 +15,7 @@ class Sportiv : public Persoana
     //constructor
     Sportiv();
     //constructor cu parametri
-    Sportiv(const char* nume, int age, int salary, const char *cod);
+    Sportiv(const char* name, int age, int salary, const char *cod);
 
     int getSalary() const;
 

@@ -1,8 +1,9 @@
-#include<iostream>
+#include <iostream>
+#include <cstring>
 #include "Fotbalist.h"
 
-Fotbalist::Fotbalist(const char *nume,int varsta,int salariu,const char *tara,int nrteams,const char* const* teams)
-    : Sportiv(nume,varsta,salariu,tara),nrteams(0),teams(nullptr)
+Fotbalist::Fotbalist(const char *name,int varsta,int salariu,const char *tara,int nrteams,const char* const* teams)
+    : Sportiv(name,varsta,salariu,tara),nrteams(0),teams(nullptr)
 {
     if(nrteams>0 && teams!=nullptr)
     {
@@ -14,4 +15,51 @@ Fotbalist::Fotbalist(const char *nume,int varsta,int salariu,const char *tara,in
             strcpy(this->teams[i],teams[i]);
         }
     }
+}
+
+Fotbalist::Fotbalist(const Fotbalist& f):Sportiv(f),nrteams(f.nrteams),teams(nullptr)
+{
+    if(nrteams>0)
+    {
+        teams= new char*[nrteams];
+        for(int i=0;i<nrteams;i++)
+        {
+            teams[i]=new char[strlen(f.teams[i])+1];
+            strcpy(teams[i],f.teams[i]);
+        }
+    }
+}
+
+Fotbalist::~Fotbalist()
+{
+    for(int i=0;i<nrteams;i++)
+        delete[] teams[i];
+
+    delete[] teams;
+}
+
+Fotbalist& Fotbalist::operator=(const Fotbalist& f)
+{
+    if(this != &f)
+    {
+            Sportiv::operator=(f);
+    
+        for(int i=0;i<nrteams;i++)
+            delete[] teams[i];
+        delete[] teams;
+
+        nrteams=f.nrteams;
+        teams=nullptr;
+
+        if(nrteams>0)
+        {
+            teams=new char*[nrteams];
+            for(int i=0;i<nrteams;i++)
+            {
+                teams[i]=new char[strlen(f.teams[i])+1];
+                strcpy(teams[i],f.teams[i]);
+            }
+        }
+    }
+    return *this;
 }

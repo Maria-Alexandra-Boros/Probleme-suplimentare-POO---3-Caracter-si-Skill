@@ -14,7 +14,7 @@ Sportiv::Sportiv():Persoana(),salary(0)
     strcpy(cod,"XX");
 }
 
-Sportiv::Sportiv(const char* nume, int age, int salary, const char *cod):Persoana(name,age),salary(verSalary(salary))
+Sportiv::Sportiv(const char* name, int age, int salary, const char *cod):Persoana(name,age),salary(verSalary(salary))
 {
     if(cod==nullptr)
         cod="XX";
